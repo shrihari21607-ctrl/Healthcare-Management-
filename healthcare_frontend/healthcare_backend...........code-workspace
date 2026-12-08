@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../healthcare_backend"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "healthcare_frontend",
+		"liveServer.settings.port": 5501
+	}
+}

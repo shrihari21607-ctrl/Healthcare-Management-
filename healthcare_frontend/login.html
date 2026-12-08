@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HealthCare+ | Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="glass-login-page">
+
+    <div class="glass-background">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+    </div>
+
+    <main class="glass-login-container">
+
+        <!-- Branding section -->
+        <section class="glass-brand-section">
+
+            <div class="glass-logo">
+                <span class="medical-symbol">✚</span>
+                <span>HealthCare<span class="logo-plus">+</span></span>
+            </div>
+
+            <div class="glass-welcome">
+                <span class="glass-tag">YOUR HEALTH, OUR PRIORITY</span>
+
+                <h1>Healthcare<br>Made Simple.</h1>
+
+                <p>
+                    A smarter way to manage healthcare.
+                    Connect with doctors, access patient
+                    information and manage your health journey.
+                </p>
+
+                <div class="glass-benefits">
+                    <div>✦ Secure Healthcare Platform</div>
+                    <div>✦ Easy Patient Management</div>
+                    <div>✦ Connected Doctor Services</div>
+                </div>
+            </div>
+
+            <p class="glass-brand-footer">
+                Caring today. Healthier tomorrow.
+            </p>
+
+        </section>
+
+        <!-- Login section -->
+        <section class="glass-form-section">
+
+            <div class="glass-login-card">
+
+                <div class="glass-card-icon">✚</div>
+
+                <div class="glass-form-heading">
+                    <span>WELCOME BACK</span>
+                    <h2>Sign In</h2>
+                    <p>Please enter your account details.</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="glass-input-group">
+                        <label for="username">Username</label>
+
+                        <div class="glass-input-wrapper">
+                            <span class="input-icon">♙</span>
+
+                            <input
+                                type="text"
+                                id="username"
+                                placeholder="Enter your username"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="glass-input-group">
+                        <label for="password">Password</label>
+
+                        <div class="glass-input-wrapper">
+                            <span class="input-icon">♧</span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="glass-toggle"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="message" class="glass-error"></p>
+
+                    <button type="submit" class="glass-login-button">
+                        Login to Account
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="glass-divider">
+                    <span></span>
+                    <p>SECURE ACCESS</p>
+                    <span></span>
+                </div>
+
+                <div class="glass-security">
+                    <span>🔒</span>
+                    Your healthcare information is protected.
+                </div>
+
+            </div>
+
+            <p class="glass-copyright">
+                © 2026 HealthCare+ | All Rights Reserved
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        togglePassword.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                togglePassword.textContent = "Hide";
+            } else {
+                passwordInput.type = "password";
+                togglePassword.textContent = "Show";
+            }
+
+        });
+    </script>
+
+</body>
+</html>

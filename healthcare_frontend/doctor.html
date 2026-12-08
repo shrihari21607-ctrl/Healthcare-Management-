@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard | HealthCare+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="dashboard-sidebar">
+            <div class="dashboard-brand">
+                <span class="brand-icon">✚</span>
+                <span>HealthCare+</span>
+            </div>
+
+            <p class="sidebar-label">DOCTOR MENU</p>
+
+            <a href="#overview" class="sidebar-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#doctor-profile" class="sidebar-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="#patient-management" class="sidebar-link">
+                <span>♡</span> Patient Management
+            </a>
+
+            <div class="sidebar-bottom">
+                <button class="sidebar-logout" onclick="logout()">
+                    ⇥ Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main" id="overview">
+
+            <header class="dashboard-topbar">
+                <div>
+                    <p class="topbar-subtitle">DOCTOR PORTAL</p>
+                    <h1>Doctor Dashboard</h1>
+                </div>
+                <div class="topbar-avatar">D</div>
+            </header>
+
+            <section class="welcome-banner doctor-banner">
+                <div>
+                    <p class="welcome-small">HEALTHCARE PROFESSIONAL PORTAL</p>
+                    <h2>Welcome, Doctor! 👋</h2>
+                    <p>Manage your patients and their information efficiently.</p>
+                </div>
+                <div class="welcome-symbol">⚕</div>
+            </section>
+
+            <section class="dashboard-section" id="doctor-profile">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">PROFESSIONAL INFORMATION</p>
+                        <h2>My Profile</h2>
+                    </div>
+                    <span class="section-icon">♙</span>
+                </div>
+
+                <div class="content-card" id="doctorDetails">
+                    Loading doctor details...
+                </div>
+            </section>
+
+            <section class="dashboard-section" id="patient-management">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">PATIENT RECORDS</p>
+                        <h2>Patient Management</h2>
+                    </div>
+                    <span class="section-icon">♡</span>
+                </div>
+
+                <div class="management-grid">
+
+                    <button class="management-card" onclick="showAddForm()">
+                        <span class="management-icon add-icon">＋</span>
+                        <strong>Add Patient</strong>
+                        <small>Register a new patient</small>
+                    </button>
+
+                    <button class="management-card" onclick="viewPatients()">
+                        <span class="management-icon view-icon">▤</span>
+                        <strong>View Patients</strong>
+                        <small>View registered patients</small>
+                    </button>
+
+                    <button class="management-card" onclick="showUpdateForm()">
+                        <span class="management-icon update-icon">✎</span>
+                        <strong>Update Patient</strong>
+                        <small>Edit patient information</small>
+                    </button>
+
+                    <button class="management-card" onclick="showDeleteForm()">
+                        <span class="management-icon delete-icon">⌫</span>
+                        <strong>Delete Patient</strong>
+                        <small>Remove a patient record</small>
+                    </button>
+
+                </div>
+
+                <div class="dashboard-section">
+                    <h2 class="subsection-title">Patient Records</h2>
+                    <div class="content-card" id="patientList">
+                        Select "View Patients" to load patient records.
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h2 class="subsection-title">Patient Actions</h2>
+                    <div class="content-card" id="patientSection">
+                        Select an action above to continue.
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                HealthCare+ · Your health matters to us.
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | HealthCare+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="dashboard-sidebar">
+            <div class="dashboard-brand">
+                <span class="brand-icon">✚</span>
+                <span>HealthCare+</span>
+            </div>
+
+            <p class="sidebar-label">PATIENT MENU</p>
+
+            <a href="#overview" class="sidebar-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#patient-profile" class="sidebar-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <div class="sidebar-bottom">
+                <button class="sidebar-logout" onclick="logout()">
+                    ⇥ Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main" id="overview">
+
+            <header class="dashboard-topbar">
+                <div>
+                    <p class="topbar-subtitle">PATIENT PORTAL</p>
+                    <h1>Patient Dashboard</h1>
+                </div>
+                <div class="topbar-avatar">P</div>
+            </header>
+
+            <section class="welcome-banner">
+                <div>
+                    <p class="welcome-small">YOUR HEALTH, OUR PRIORITY</p>
+                    <h2>Welcome, Patient! 👋</h2>
+                    <p>Manage your healthcare information in one place.</p>
+                </div>
+                <div class="welcome-symbol">✚</div>
+            </section>
+
+            <section class="dashboard-section" id="patient-profile">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">PERSONAL INFORMATION</p>
+                        <h2>My Profile</h2>
+                    </div>
+                    <span class="section-icon">♙</span>
+                </div>
+
+                <div class="content-card" id="patientDetails">
+                    Loading patient details...
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                HealthCare+ · Your health matters to us.
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

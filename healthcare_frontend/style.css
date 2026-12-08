@@ -1,0 +1,904 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #eef4f8;
+    margin: 0;
+    padding: 0;
+}
+
+.login-container {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px 20px;
+    background: #087e8b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.dashboard {
+    margin: 40px;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+}
+
+#patientDetails,
+#doctorDetails,
+#patientList {
+    margin: 20px 0;
+    line-height: 2;
+}
+
+button:hover {
+    background: #05616b;
+}
+
+/* =====================================
+   GLASSMORPHISM HEALTHCARE LOGIN PAGE
+===================================== */
+
+.glass-login-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #061b38,
+        #075985,
+        #0891b2,
+        #164e63
+    );
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background glowing circles */
+
+.glass-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(3px);
+    opacity: 0.55;
+}
+
+.glow-one {
+    width: 330px;
+    height: 330px;
+    background: #22d3ee;
+    top: -100px;
+    left: -80px;
+}
+
+.glow-two {
+    width: 400px;
+    height: 400px;
+    background: #2563eb;
+    bottom: -150px;
+    right: -100px;
+}
+
+.glow-three {
+    width: 180px;
+    height: 180px;
+    background: #2dd4bf;
+    top: 50%;
+    left: 48%;
+}
+
+/* Main layout */
+
+.glass-login-container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 50px;
+    padding: 45px 8%;
+    box-sizing: border-box;
+}
+
+/* Branding section */
+
+.glass-brand-section {
+    width: 48%;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 560px;
+}
+
+.glass-logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.medical-symbol {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.logo-plus {
+    color: #67e8f9;
+}
+
+.glass-welcome {
+    margin-top: 70px;
+    margin-bottom: 50px;
+}
+
+.glass-tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.glass-welcome h1 {
+    font-size: clamp(40px, 5vw, 62px);
+    line-height: 1.15;
+    margin: 25px 0;
+    font-weight: 700;
+}
+
+.glass-welcome p {
+    max-width: 440px;
+    color: #dbeafe;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.glass-benefits {
+    margin-top: 30px;
+    line-height: 2.8;
+    color: #e0f2fe;
+    font-size: 14px;
+}
+
+.glass-brand-footer {
+    font-size: 13px;
+    color: #bae6fd;
+}
+
+/* Login section */
+
+.glass-form-section {
+    width: 48%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.glass-login-card {
+    width: 100%;
+    padding: 42px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 25px;
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.22);
+
+    animation: glassAppear 0.8s ease;
+}
+
+@keyframes glassAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glass-card-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.glass-form-heading span {
+    color: #a5f3fc;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.glass-form-heading h2 {
+    font-size: 36px;
+    margin: 10px 0;
+    color: white;
+}
+
+.glass-form-heading p {
+    color: #dbeafe;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Input fields */
+
+.glass-input-group {
+    margin-bottom: 22px;
+}
+
+.glass-input-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+
+.glass-input-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 11px;
+
+    transition: 0.3s;
+}
+
+.glass-input-wrapper:focus-within {
+    border-color: #67e8f9;
+    box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.13);
+}
+
+.input-icon {
+    padding-left: 15px;
+    color: #cffafe;
+    font-size: 19px;
+}
+
+.glass-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 12px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.glass-input-wrapper input::placeholder {
+    color: #dbeafe;
+}
+
+.glass-toggle {
+    margin-right: 12px;
+    border: none;
+    background: transparent;
+    color: #a5f3fc;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Error message */
+
+.glass-error {
+    color: #fecaca;
+    font-size: 13px;
+    min-height: 16px;
+    margin: 0 0 10px;
+}
+
+/* Login button */
+
+.glass-login-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 11px;
+
+    background: linear-gradient(
+        135deg,
+        #06b6d4,
+        #0e7490
+    );
+
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    transition: 0.3s;
+}
+
+.glass-login-button span {
+    font-size: 20px;
+}
+
+.glass-login-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(6, 182, 212, 0.35);
+}
+
+/* Security footer */
+
+.glass-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 20px;
+}
+
+.glass-divider span {
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.glass-divider p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #cffafe;
+}
+
+.glass-security {
+    text-align: center;
+    color: #dbeafe;
+    font-size: 12px;
+}
+
+.glass-copyright {
+    text-align: center;
+    color: #dbeafe;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 850px) {
+    .glass-login-container {
+        flex-direction: column;
+        justify-content: center;
+        gap: 30px;
+        padding: 35px 20px;
+    }
+
+    .glass-brand-section {
+        width: 100%;
+        min-height: auto;
+        text-align: center;
+        align-items: center;
+    }
+
+    .glass-welcome {
+        margin: 30px 0 10px;
+    }
+
+    .glass-welcome h1 {
+        font-size: 38px;
+    }
+
+    .glass-welcome p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .glass-benefits {
+        display: none;
+    }
+
+    .glass-brand-footer {
+        display: none;
+    }
+
+    .glass-form-section {
+        width: 100%;
+    }
+
+    .glass-login-card {
+        max-width: 460px;
+    }
+}
+
+@media (max-width: 480px) {
+    .glass-login-card {
+        padding: 28px 22px;
+    }
+
+    .glass-welcome h1 {
+        font-size: 32px;
+    }
+
+    .glass-form-heading h2 {
+        font-size: 30px;
+    }
+}
+
+/* ===== HEALTHCARE DASHBOARD DESIGN ===== */
+
+.dashboard-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #18334b;
+    background: linear-gradient(135deg, #e7f5ff, #f3f8ff, #e4f7f5);
+}
+
+.dashboard-page * {
+    box-sizing: border-box;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.dashboard-sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    padding: 30px 20px;
+    background: linear-gradient(180deg, #123c62, #087f8c);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 0 25px rgba(20, 65, 95, 0.12);
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 55px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #b8dce7;
+    margin-bottom: 18px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    color: #e5f6ff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(255,255,255,0.19);
+    color: white;
+}
+
+.sidebar-link span {
+    font-size: 20px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-logout {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 12px;
+    color: white;
+    background: rgba(255,255,255,0.12);
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.sidebar-logout:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+/* Main content */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 45px;
+}
+
+.dashboard-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.dashboard-topbar h1 {
+    margin: 5px 0;
+    font-size: 28px;
+    color: #153c5a;
+}
+
+.topbar-subtitle,
+.section-eyebrow,
+.welcome-small {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #078b9a;
+}
+
+.topbar-avatar {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #087f8c, #35b9b0);
+    box-shadow: 0 5px 15px rgba(8,127,140,0.2);
+}
+
+/* Welcome banner */
+
+.welcome-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px;
+    margin-bottom: 35px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(120deg, #145b83, #078b9a, #36b9ad);
+    box-shadow: 0 12px 30px rgba(8,127,140,0.18);
+}
+
+.welcome-banner .welcome-small {
+    color: #c7f4f0;
+}
+
+.welcome-banner h2 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.welcome-banner p {
+    margin-bottom: 0;
+    color: #e0f8f7;
+}
+
+.welcome-symbol {
+    font-size: 75px;
+    color: rgba(255,255,255,0.35);
+    padding: 0 20px;
+}
+
+.doctor-banner {
+    background: linear-gradient(120deg, #174b70, #087f8c, #31a9a0);
+}
+
+/* Sections and cards */
+
+.dashboard-section {
+    margin-bottom: 35px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin: 6px 0;
+    color: #153c5a;
+    font-size: 22px;
+}
+
+.section-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #d9f3f2;
+    color: #078b9a;
+    font-size: 23px;
+}
+
+.content-card {
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(31,78,110,0.07);
+    overflow-x: auto;
+}
+
+/* Doctor management cards */
+
+.management-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.management-card {
+    min-height: 155px;
+    padding: 20px;
+    text-align: left;
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.75);
+    box-shadow: 0 8px 25px rgba(31,78,110,0.07);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.management-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(31,78,110,0.13);
+}
+
+.management-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.add-icon {
+    background: #d9f8e9;
+    color: #13834e;
+}
+
+.view-icon {
+    background: #dceeff;
+    color: #1672b8;
+}
+
+.update-icon {
+    background: #fff0d8;
+    color: #bd7810;
+}
+
+.delete-icon {
+    background: #ffe1e3;
+    color: #d43c4d;
+}
+
+.management-card strong {
+    display: block;
+    color: #183d59;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.management-card small {
+    color: #71899b;
+    font-size: 12px;
+}
+
+.subsection-title {
+    margin: 20px 0 15px;
+    color: #153c5a;
+    font-size: 19px;
+}
+
+/* Content generated by JavaScript */
+
+.content-card table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+.content-card th,
+.content-card td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e1edf2;
+}
+
+.content-card th {
+    color: #155b72;
+    background: #eaf6f8;
+}
+
+.content-card input,
+.content-card select,
+.content-card textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #cbdde6;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+.content-card input:focus,
+.content-card select:focus,
+.content-card textarea:focus {
+    border-color: #078b9a;
+    box-shadow: 0 0 0 3px rgba(7,139,154,0.1);
+}
+
+.content-card button {
+    padding: 11px 18px;
+    margin: 6px 5px 6px 0;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: #078b9a;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.content-card button:hover {
+    background: #086b7c;
+}
+
+.dashboard-footer {
+    padding: 20px 0;
+    text-align: center;
+    color: #7892a3;
+    font-size: 13px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 950px) {
+    .management-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-main {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .dashboard-brand {
+        margin-bottom: 18px;
+    }
+
+    .sidebar-label {
+        margin-top: 5px;
+    }
+
+    .sidebar-link {
+        padding: 10px;
+        margin-bottom: 5px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 12px;
+    }
+
+    .dashboard-main {
+        padding: 20px 15px;
+    }
+
+    .dashboard-topbar h1 {
+        font-size: 22px;
+    }
+
+    .welcome-banner {
+        padding: 23px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 21px;
+    }
+
+    .welcome-symbol {
+        font-size: 45px;
+        padding: 0;
+    }
+
+    .management-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .management-card {
+        padding: 14px;
+    }
+}
