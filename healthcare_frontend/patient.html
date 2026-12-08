@@ -6,70 +6,145 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patient Dashboard | HealthCare+</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
-<body class="dashboard-page">
+<body class="med-dashboard-page">
 
-    <div class="dashboard-layout">
+    <div class="dashboard-shell">
 
-        <aside class="dashboard-sidebar">
-            <div class="dashboard-brand">
-                <span class="brand-icon">✚</span>
-                <span>HealthCare+</span>
+        <!-- Sidebar -->
+        <aside class="med-sidebar">
+            <div class="med-brand">
+                <div class="med-brand-icon">✚</div>
+                <div>
+                    <h2>HealthCare<span>+</span></h2>
+                    <small>Patient Portal</small>
+                </div>
             </div>
 
-            <p class="sidebar-label">PATIENT MENU</p>
-
-            <a href="#overview" class="sidebar-link active">
-                <span>▦</span> Dashboard
-            </a>
-
-            <a href="#patient-profile" class="sidebar-link">
-                <span>♙</span> My Profile
-            </a>
-
-            <div class="sidebar-bottom">
-                <button class="sidebar-logout" onclick="logout()">
-                    ⇥ Logout
-                </button>
+            <div class="sidebar-profile">
+                <div class="profile-avatar">P</div>
+                <div>
+                    <strong>Patient</strong>
+                    <small>Welcome back!</small>
+                </div>
             </div>
+
+            <nav class="med-navigation">
+                <a href="#patientOverview" class="active">
+                    <span>⌂</span> Dashboard
+                </a>
+                <a href="#patientProfile">
+                    <span>♙</span> My Profile
+                </a>
+                <a href="#patientHelp">
+                    <span>♡</span> Health Support
+                </a>
+            </nav>
+
+            <button class="med-logout-button" onclick="logout()">
+                <span>↪</span> Logout
+            </button>
         </aside>
 
-        <main class="dashboard-main" id="overview">
+        <!-- Main content -->
+        <main class="med-main-content">
 
-            <header class="dashboard-topbar">
+            <header class="med-topbar">
                 <div>
-                    <p class="topbar-subtitle">PATIENT PORTAL</p>
+                    <p class="med-eyebrow">PATIENT PORTAL</p>
                     <h1>Patient Dashboard</h1>
                 </div>
-                <div class="topbar-avatar">P</div>
+
+                <div class="med-topbar-right">
+                    <span class="online-indicator"></span>
+                    <span>Secure Account</span>
+                    <div class="small-avatar">P</div>
+                </div>
             </header>
 
-            <section class="welcome-banner">
-                <div>
-                    <p class="welcome-small">YOUR HEALTH, OUR PRIORITY</p>
-                    <h2>Welcome, Patient! 👋</h2>
-                    <p>Manage your healthcare information in one place.</p>
+            <!-- Welcome banner -->
+            <section class="med-welcome-banner" id="patientOverview">
+                <div class="welcome-content">
+                    <span class="welcome-label">YOUR HEALTH MATTERS</span>
+                    <h2>Welcome to Your Health Space!</h2>
+                    <p>
+                        Manage your personal healthcare information
+                        securely and easily.
+                    </p>
                 </div>
-                <div class="welcome-symbol">✚</div>
+
+                <div class="welcome-medical-icon">✚</div>
+                <div class="welcome-circle"></div>
             </section>
 
-            <section class="dashboard-section" id="patient-profile">
-                <div class="section-heading">
+            <!-- Overview cards -->
+            <section class="med-overview-grid">
+
+                <article class="med-overview-card">
+                    <div class="overview-icon teal-icon">♙</div>
                     <div>
-                        <p class="section-eyebrow">PERSONAL INFORMATION</p>
-                        <h2>My Profile</h2>
+                        <p>Account Type</p>
+                        <h3>Patient</h3>
                     </div>
-                    <span class="section-icon">♙</span>
+                </article>
+
+                <article class="med-overview-card">
+                    <div class="overview-icon pink-icon">♡</div>
+                    <div>
+                        <p>Healthcare Portal</p>
+                        <h3>Active</h3>
+                    </div>
+                </article>
+
+                <article class="med-overview-card">
+                    <div class="overview-icon blue-icon">✚</div>
+                    <div>
+                        <p>Account Security</p>
+                        <h3>Protected</h3>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Patient details -->
+            <section class="med-content-card" id="patientProfile">
+
+                <div class="med-section-heading">
+                    <div>
+                        <span class="section-kicker">PERSONAL INFORMATION</span>
+                        <h2>My Profile</h2>
+                        <p>Your registered patient information</p>
+                    </div>
+
+                    <div class="section-heading-icon">♙</div>
                 </div>
 
-                <div class="content-card" id="patientDetails">
-                    Loading patient details...
+                <div id="patientDetails" class="patient-details-area">
+                    <div class="med-loading">
+                        <span class="loading-spinner"></span>
+                        Loading patient details...
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Health support -->
+            <section class="med-support-card" id="patientHelp">
+                <div class="support-icon">♡</div>
+                <div>
+                    <h3>Your Health, Our Priority</h3>
+                    <p>
+                        Your personal information is available
+                        through your secure patient account.
+                    </p>
                 </div>
             </section>
 
-            <footer class="dashboard-footer">
-                HealthCare+ · Your health matters to us.
+            <footer class="med-dashboard-footer">
+                <span>✚ HealthCare+</span>
+                <span>Caring for a healthier tomorrow</span>
             </footer>
 
         </main>

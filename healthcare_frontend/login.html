@@ -4,158 +4,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>HealthCare+ | Login</title>
-
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
-<body class="glass-login-page">
+<body class="med-login-page">
 
-    <div class="glass-background">
-        <div class="glow glow-one"></div>
-        <div class="glow glow-two"></div>
-        <div class="glow glow-three"></div>
-    </div>
+    <main class="med-login-scene">
 
-    <main class="glass-login-container">
+        <!-- Medical kit illustration -->
+        <div class="medical-kit">
 
-        <!-- Branding section -->
-        <section class="glass-brand-section">
-
-            <div class="glass-logo">
-                <span class="medical-symbol">✚</span>
-                <span>HealthCare<span class="logo-plus">+</span></span>
+            <div class="kit-lid">
+                <div class="kit-lid-inner"></div>
             </div>
 
-            <div class="glass-welcome">
-                <span class="glass-tag">YOUR HEALTH, OUR PRIORITY</span>
-
-                <h1>Healthcare<br>Made Simple.</h1>
-
-                <p>
-                    A smarter way to manage healthcare.
-                    Connect with doctors, access patient
-                    information and manage your health journey.
-                </p>
-
-                <div class="glass-benefits">
-                    <div>✦ Secure Healthcare Platform</div>
-                    <div>✦ Easy Patient Management</div>
-                    <div>✦ Connected Doctor Services</div>
+            <div class="medicine medicine-one">
+                <div class="bottle-cap"></div>
+                <div class="bottle-body">
+                    <span>MEDICAL</span>
                 </div>
             </div>
 
-            <p class="glass-brand-footer">
-                Caring today. Healthier tomorrow.
-            </p>
+            <div class="medicine medicine-two">
+                <div class="bottle-cap"></div>
+                <div class="bottle-body">
+                    <span>CARE</span>
+                </div>
+            </div>
+
+            <div class="medicine medicine-three">
+                <div class="bottle-cap"></div>
+                <div class="bottle-body">
+                    <span>HEALTH</span>
+                </div>
+            </div>
+
+            <div class="kit-base">
+                <div class="kit-line"></div>
+                <div class="kit-line kit-line-two"></div>
+                <div class="kit-cross">+</div>
+            </div>
+
+            <div class="stethoscope">
+                <span class="stethoscope-left"></span>
+                <span class="stethoscope-right"></span>
+                <span class="stethoscope-bottom"></span>
+            </div>
+
+        </div>
+
+        <!-- Login card -->
+        <section class="med-login-card">
+
+            <div class="med-login-heading">
+                <h1>Welcome to</h1>
+                <h2>Health<span>Care+</span></h2>
+                <p>Your health, our priority.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="med-form-group">
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="med-form-group">
+                    <label for="password">Password</label>
+
+                    <div class="med-password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="med-toggle-password"
+                            aria-label="Show password"
+                        >
+                            ◉
+                        </button>
+                    </div>
+                </div>
+
+                <p id="message" role="alert" aria-live="polite"></p>
+
+                <button type="submit" class="med-login-button">
+                    Log In
+                </button>
+
+            </form>
+
+            <div class="med-login-footer">
+                <span class="medical-shield">✚</span>
+                <span>Secure access to your healthcare account</span>
+            </div>
 
         </section>
 
-        <!-- Login section -->
-        <section class="glass-form-section">
-
-            <div class="glass-login-card">
-
-                <div class="glass-card-icon">✚</div>
-
-                <div class="glass-form-heading">
-                    <span>WELCOME BACK</span>
-                    <h2>Sign In</h2>
-                    <p>Please enter your account details.</p>
-                </div>
-
-                <form id="loginForm">
-
-                    <div class="glass-input-group">
-                        <label for="username">Username</label>
-
-                        <div class="glass-input-wrapper">
-                            <span class="input-icon">♙</span>
-
-                            <input
-                                type="text"
-                                id="username"
-                                placeholder="Enter your username"
-                                required
-                            >
-                        </div>
-                    </div>
-
-                    <div class="glass-input-group">
-                        <label for="password">Password</label>
-
-                        <div class="glass-input-wrapper">
-                            <span class="input-icon">♧</span>
-
-                            <input
-                                type="password"
-                                id="password"
-                                placeholder="Enter your password"
-                                required
-                            >
-
-                            <button
-                                type="button"
-                                id="togglePassword"
-                                class="glass-toggle"
-                            >
-                                Show
-                            </button>
-                        </div>
-                    </div>
-
-                    <p id="message" class="glass-error"></p>
-
-                    <button type="submit" class="glass-login-button">
-                        Login to Account
-                        <span>→</span>
-                    </button>
-
-                </form>
-
-                <div class="glass-divider">
-                    <span></span>
-                    <p>SECURE ACCESS</p>
-                    <span></span>
-                </div>
-
-                <div class="glass-security">
-                    <span>🔒</span>
-                    Your healthcare information is protected.
-                </div>
-
-            </div>
-
-            <p class="glass-copyright">
-                © 2026 HealthCare+ | All Rights Reserved
-            </p>
-
-        </section>
+        <div class="med-page-caption">
+            <span>✚</span> HealthCare+ · Caring for a healthier tomorrow
+        </div>
 
     </main>
 
-    <script src="script.js"></script>
-
+    <!-- Password visibility -->
     <script>
-        const togglePassword =
-            document.getElementById("togglePassword");
+        const passwordField = document.getElementById("password");
+        const passwordToggle = document.getElementById("togglePassword");
 
-        const passwordInput =
-            document.getElementById("password");
-
-        togglePassword.addEventListener("click", function () {
-
-            if (passwordInput.type === "password") {
-                passwordInput.type = "text";
-                togglePassword.textContent = "Hide";
+        passwordToggle.addEventListener("click", function () {
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                passwordToggle.textContent = "◉";
+                passwordToggle.setAttribute("aria-label", "Hide password");
             } else {
-                passwordInput.type = "password";
-                togglePassword.textContent = "Show";
+                passwordField.type = "password";
+                passwordToggle.textContent = "◉";
+                passwordToggle.setAttribute("aria-label", "Show password");
             }
-
         });
     </script>
+
+    <!-- Your existing FastAPI login integration -->
+    <script src="script.js"></script>
 
 </body>
 </html>

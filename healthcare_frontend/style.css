@@ -902,3 +902,1302 @@ button:hover {
         padding: 14px;
     }
 }
+
+/* ==========================================
+   MEDICAL FIRST-AID KIT LOGIN DESIGN
+========================================== */
+
+.med-login-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', Arial, sans-serif;
+    background: #8fc7c5;
+    color: #171717;
+}
+
+.med-login-page * {
+    box-sizing: border-box;
+}
+
+.med-login-scene {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 80%, #d2f0e9 0%, transparent 45%),
+        linear-gradient(145deg, #a4d4d0, #77b9b9 65%, #9dd5d0);
+}
+
+/* Soft background decoration */
+
+.med-login-scene::before,
+.med-login-scene::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    filter: blur(2px);
+    z-index: -1;
+}
+
+.med-login-scene::before {
+    width: 280px;
+    height: 280px;
+    top: -100px;
+    left: -70px;
+    animation: medFloat 7s ease-in-out infinite alternate;
+}
+
+.med-login-scene::after {
+    width: 350px;
+    height: 350px;
+    bottom: -170px;
+    right: -100px;
+    animation: medFloat 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes medFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(30px); }
+}
+
+/* ==========================================
+   MEDICAL KIT ILLUSTRATION
+========================================== */
+
+.medical-kit {
+    position: absolute;
+    width: min(850px, 90vw);
+    height: 550px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -34%);
+    z-index: 0;
+    animation: kitEntrance 1.1s ease both;
+}
+
+@keyframes kitEntrance {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -28%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -34%);
+    }
+}
+
+/* Back lid */
+
+.kit-lid {
+    position: absolute;
+    width: 94%;
+    height: 320px;
+    top: 0;
+    left: 3%;
+    border: 8px solid #d66d67;
+    border-radius: 65px 65px 35px 35px;
+    background: linear-gradient(140deg, #945b59, #804c4e);
+    box-shadow:
+        inset 0 0 0 8px rgba(255,255,255,0.09),
+        0 10px 20px rgba(80,65,65,0.15);
+}
+
+.kit-lid-inner {
+    position: absolute;
+    inset: 17px;
+    border: 3px solid rgba(255,255,255,0.13);
+    border-radius: 45px 45px 20px 20px;
+}
+
+/* Medicine bottles */
+
+.medicine {
+    position: absolute;
+    bottom: 205px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: bottleFloat 4s ease-in-out infinite alternate;
+}
+
+.medicine-one {
+    left: 13%;
+}
+
+.medicine-two {
+    left: 29%;
+    bottom: 195px;
+    animation-delay: 0.7s;
+}
+
+.medicine-three {
+    right: 12%;
+    bottom: 200px;
+    animation-delay: 1.2s;
+}
+
+.bottle-cap {
+    width: 62px;
+    height: 24px;
+    background: linear-gradient(90deg, #d8e5e9, #ffffff, #b7c9d0);
+    border-radius: 8px 8px 3px 3px;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+}
+
+.bottle-body {
+    width: 75px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid rgba(255,255,255,0.8);
+    border-radius: 13px 13px 17px 17px;
+    background: linear-gradient(
+        100deg,
+        rgba(255,255,255,0.75),
+        rgba(221,240,242,0.85),
+        rgba(255,255,255,0.65)
+    );
+    box-shadow: inset 0 0 15px rgba(255,255,255,0.7);
+}
+
+.bottle-body span {
+    padding: 7px 2px;
+    background: rgba(255,255,255,0.75);
+    color: #388e91;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transform: rotate(-90deg);
+}
+
+.medicine-two .bottle-cap {
+    width: 45px;
+    height: 18px;
+}
+
+.medicine-two .bottle-body {
+    width: 52px;
+    height: 100px;
+}
+
+.medicine-three .bottle-cap {
+    width: 75px;
+    height: 24px;
+}
+
+.medicine-three .bottle-body {
+    width: 90px;
+    height: 140px;
+}
+
+@keyframes bottleFloat {
+    from { margin-bottom: 0; }
+    to { margin-bottom: 8px; }
+}
+
+/* Main first-aid box */
+
+.kit-base {
+    position: absolute;
+    width: 100%;
+    height: 260px;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    border: 7px solid #d56c65;
+    border-radius: 20px 20px 45px 45px;
+    background: linear-gradient(
+        110deg,
+        #bd625d,
+        #dc8278 45%,
+        #b95855
+    );
+    box-shadow:
+        inset 0 7px 12px rgba(255,255,255,0.18),
+        0 20px 35px rgba(76,78,78,0.2);
+}
+
+.kit-line {
+    position: absolute;
+    top: 45px;
+    width: 100%;
+    height: 5px;
+    background: rgba(105,51,52,0.3);
+}
+
+.kit-line-two {
+    top: 95px;
+}
+
+.kit-cross {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 105px;
+    font-weight: 800;
+    opacity: 0.95;
+    text-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* Decorative stethoscope */
+
+.stethoscope {
+    position: absolute;
+    width: 300px;
+    height: 100px;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    pointer-events: none;
+}
+
+.stethoscope-left,
+.stethoscope-right {
+    position: absolute;
+    width: 75px;
+    height: 65px;
+    top: 0;
+    border: 4px solid #87999a;
+}
+
+.stethoscope-left {
+    left: 20px;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 20px 0 0 0;
+}
+
+.stethoscope-right {
+    right: 20px;
+    border-left: none;
+    border-bottom: none;
+    border-radius: 0 20px 0 0;
+}
+
+.stethoscope-bottom {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 65px;
+    height: 50px;
+    transform: translateX(-50%);
+    border: 4px solid #87999a;
+    border-top: none;
+    border-radius: 0 0 35px 35px;
+}
+
+/* ==========================================
+   LOGIN CARD
+========================================== */
+
+.med-login-card {
+    position: relative;
+    z-index: 10;
+    width: 350px;
+    max-width: calc(100% - 32px);
+    padding: 42px 29px 27px;
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 34px;
+    background: rgba(255,255,255,0.94);
+    box-shadow:
+        0 20px 60px rgba(35,70,70,0.17),
+        0 5px 20px rgba(255,255,255,0.3);
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Heading */
+
+.med-login-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.med-login-heading h1 {
+    margin: 0;
+    color: #151515;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.med-login-heading h2 {
+    margin: 0;
+    color: #171717;
+    font-size: 31px;
+    font-weight: 800;
+}
+
+.med-login-heading h2 span {
+    color: #e64f70;
+}
+
+.med-login-heading p {
+    color: #8a9698;
+    font-size: 11px;
+    margin: 9px 0 0;
+}
+
+/* Input fields */
+
+.med-form-group {
+    margin-bottom: 25px;
+}
+
+.med-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #202020;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.med-form-group input {
+    width: 100%;
+    height: 50px;
+    padding: 0 12px;
+    border: 1px solid #cbd4d5;
+    border-radius: 11px;
+    outline: none;
+    background: rgba(250,255,255,0.8);
+    color: #252525;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.med-form-group input::placeholder {
+    color: #929a9c;
+}
+
+.med-form-group input:focus {
+    border-color: #39a9a6;
+    box-shadow: 0 0 0 4px rgba(57,169,166,0.12);
+}
+
+/* Password field */
+
+.med-password-wrapper {
+    position: relative;
+}
+
+.med-password-wrapper input {
+    padding-right: 55px;
+}
+
+.med-toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: #526b6c;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+/* Error message */
+
+.med-login-card #message {
+    min-height: 17px;
+    margin: -10px 0 12px;
+    color: #d83f55;
+    font-size: 12px;
+}
+
+/* Login button */
+
+.med-login-button {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #f36c3e, #ed3c78);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 17px rgba(237,60,120,0.2);
+    transition: 0.3s;
+}
+
+.med-login-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(237,60,120,0.3);
+    filter: brightness(1.04);
+}
+
+.med-login-button:active {
+    transform: translateY(0);
+}
+
+/* Security message */
+
+.med-login-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 28px;
+    color: #879293;
+    font-size: 10px;
+    text-align: center;
+}
+
+.medical-shield {
+    color: #239c91;
+    font-size: 15px;
+}
+
+/* Bottom caption */
+
+.med-page-caption {
+    position: absolute;
+    z-index: 5;
+    bottom: 17px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #376f70;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+}
+
+.med-page-caption span {
+    color: #e35c6c;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+    .med-login-scene {
+        min-height: 100svh;
+        padding: 30px 0 55px;
+    }
+
+    .medical-kit {
+        width: 650px;
+        transform: translate(-50%, -15%) scale(0.85);
+        transform-origin: center;
+    }
+
+    .med-login-card {
+        width: 340px;
+        padding: 35px 24px 25px;
+    }
+
+    .med-login-heading h1 {
+        font-size: 26px;
+    }
+
+    .med-login-heading h2 {
+        font-size: 28px;
+    }
+
+    .med-page-caption {
+        bottom: 12px;
+        font-size: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .medical-kit,
+    .medicine,
+    .med-login-card,
+    .med-login-scene::before,
+    .med-login-scene::after {
+        animation: none;
+    }
+}
+
+/* =========================================
+   HEALTHCARE PATIENT & DOCTOR DASHBOARDS
+========================================= */
+
+.med-dashboard-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', Arial, sans-serif;
+    color: #202020;
+    background: linear-gradient(135deg, #e7f5f3, #d9efed);
+}
+
+.med-dashboard-page * {
+    box-sizing: border-box;
+}
+
+.dashboard-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.med-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 255px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-right: 1px solid #e5eeee;
+    box-shadow: 5px 0 25px rgba(40, 100, 100, 0.05);
+    z-index: 20;
+}
+
+.med-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 38px;
+}
+
+.med-brand-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: white;
+    background: linear-gradient(135deg, #239c91, #65c6b8);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.med-brand h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.med-brand h2 span {
+    color: #e64f70;
+}
+
+.med-brand small {
+    display: block;
+    margin-top: 4px;
+    color: #91a2a2;
+    font-size: 11px;
+}
+
+/* SIDEBAR PROFILE */
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 10px;
+    margin-bottom: 28px;
+    border-radius: 15px;
+    background: #eff9f7;
+}
+
+.profile-avatar,
+.small-avatar {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #239c91;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.sidebar-profile strong {
+    display: block;
+    font-size: 13px;
+}
+
+.sidebar-profile small {
+    display: block;
+    margin-top: 4px;
+    color: #829393;
+    font-size: 10px;
+}
+
+.doctor-avatar {
+    background: linear-gradient(135deg, #ed6380, #f49b87);
+}
+
+/* NAVIGATION */
+
+.med-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.med-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 13px;
+    border-radius: 12px;
+    color: #657979;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.med-navigation a span {
+    font-size: 21px;
+}
+
+.med-navigation a:hover,
+.med-navigation a.active {
+    color: #168c83;
+    background: #e8f7f4;
+}
+
+.med-navigation a.active {
+    box-shadow: inset 3px 0 #239c91;
+}
+
+/* LOGOUT */
+
+.med-logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #fff0f2;
+    color: #df506d;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.med-logout-button:hover {
+    background: #ffe0e6;
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+
+.med-main-content {
+    width: calc(100% - 255px);
+    max-width: 1500px;
+    margin-left: 255px;
+    padding: 32px 42px;
+}
+
+/* TOP BAR */
+
+.med-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.med-eyebrow {
+    margin: 0 0 7px;
+    color: #239c91;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.med-topbar h1 {
+    margin: 0;
+    color: #203d3d;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.med-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #668181;
+    font-size: 11px;
+}
+
+.online-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #36b88c;
+    box-shadow: 0 0 0 4px #dff5ec;
+}
+
+.small-avatar {
+    width: 35px;
+    height: 35px;
+    margin-left: 8px;
+    font-size: 14px;
+}
+
+/* WELCOME BANNER */
+
+.med-welcome-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 195px;
+    overflow: hidden;
+    padding: 35px 40px;
+    margin-bottom: 25px;
+    border-radius: 23px;
+    background: linear-gradient(115deg, #269f96, #63c6b5);
+    color: white;
+    box-shadow: 0 12px 25px rgba(35, 156, 145, 0.17);
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+}
+
+.welcome-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #d9fffa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.welcome-content h2 {
+    margin: 0 0 12px;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.welcome-content p {
+    max-width: 430px;
+    margin: 0;
+    color: #e4fffb;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.welcome-medical-icon {
+    position: relative;
+    z-index: 2;
+    margin-right: 35px;
+    color: white;
+    font-size: 105px;
+    font-weight: 800;
+    opacity: 0.9;
+    animation: medicalPulse 3s ease-in-out infinite;
+}
+
+@keyframes medicalPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+.welcome-circle {
+    position: absolute;
+    right: -60px;
+    top: -120px;
+    width: 340px;
+    height: 340px;
+    border: 45px solid rgba(255,255,255,0.10);
+    border-radius: 50%;
+}
+
+/* OVERVIEW CARDS */
+
+.med-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.med-overview-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 18px;
+    border: 1px solid #e9f1ef;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 5px 18px rgba(40, 100, 100, 0.04);
+    transition: 0.25s;
+}
+
+.med-overview-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(40, 100, 100, 0.09);
+}
+
+.overview-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.teal-icon {
+    background: #e3f7f2;
+    color: #239c91;
+}
+
+.pink-icon {
+    background: #fff0f3;
+    color: #e75b7b;
+}
+
+.blue-icon {
+    background: #edf3ff;
+    color: #648bd5;
+}
+
+.med-overview-card p {
+    margin: 0 0 7px;
+    color: #91a1a1;
+    font-size: 11px;
+}
+
+.med-overview-card h3 {
+    margin: 0;
+    color: #274444;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* CONTENT CARDS */
+
+.med-content-card {
+    padding: 27px;
+    margin-bottom: 25px;
+    border: 1px solid #e8f0ef;
+    border-radius: 19px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(40, 100, 100, 0.04);
+}
+
+.med-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #edf2f1;
+}
+
+.section-kicker {
+    color: #279d92;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.med-section-heading h2 {
+    margin: 7px 0 6px;
+    color: #294747;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.med-section-heading p {
+    margin: 0;
+    color: #8b9a9a;
+    font-size: 12px;
+}
+
+.section-heading-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #e8f7f4;
+    color: #239c91;
+    font-size: 24px;
+}
+
+/* PROFILE DETAILS */
+
+.patient-details-area,
+.doctor-details-area {
+    color: #526868;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.patient-details-area > *,
+.doctor-details-area > * {
+    max-width: 100%;
+}
+
+.med-loading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    color: #849595;
+    font-size: 12px;
+}
+
+.loading-spinner {
+    width: 19px;
+    height: 19px;
+    border: 2px solid #d9eeea;
+    border-top-color: #239c91;
+    border-radius: 50%;
+    animation: medSpin 0.8s linear infinite;
+}
+
+@keyframes medSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* PATIENT SUPPORT */
+
+.med-support-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 23px;
+    margin-bottom: 25px;
+    border: 1px solid #f8e6eb;
+    border-radius: 17px;
+    background: #fff7f8;
+}
+
+.support-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #ffe7ed;
+    color: #e65b79;
+    font-size: 25px;
+}
+
+.med-support-card h3 {
+    margin: 0 0 7px;
+    color: #a7435c;
+    font-size: 15px;
+}
+
+.med-support-card p {
+    margin: 0;
+    color: #987d85;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* DOCTOR CRUD BUTTONS */
+
+.med-crud-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.med-crud-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #e8efee;
+    border-radius: 15px;
+    background: white;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.med-crud-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(40, 100, 100, 0.08);
+}
+
+.crud-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.med-crud-button strong,
+.med-crud-button small {
+    display: block;
+}
+
+.med-crud-button strong {
+    margin-bottom: 6px;
+    color: #345353;
+    font-size: 13px;
+}
+
+.med-crud-button small {
+    color: #91a0a0;
+    font-size: 10px;
+}
+
+.add-patient .crud-icon {
+    color: #239c91;
+    background: #e3f7f2;
+}
+
+.view-patient .crud-icon {
+    color: #638bd7;
+    background: #edf3ff;
+}
+
+.update-patient .crud-icon {
+    color: #d99538;
+    background: #fff5e4;
+}
+
+.delete-patient .crud-icon {
+    color: #e35b70;
+    background: #fff0f2;
+}
+
+/* PATIENT RESULTS */
+
+.med-patient-results {
+    padding: 20px;
+    margin-top: 18px;
+    border: 1px solid #edf2f1;
+    border-radius: 14px;
+    background: #fbfefe;
+    overflow-x: auto;
+}
+
+.med-patient-results h3 {
+    margin: 0 0 15px;
+    color: #315353;
+    font-size: 15px;
+}
+
+/* Tables generated by existing JavaScript */
+
+.med-patient-results table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.med-patient-results th {
+    padding: 12px;
+    background: #eaf7f4;
+    color: #287e78;
+    text-align: left;
+}
+
+.med-patient-results td {
+    padding: 12px;
+    border-bottom: 1px solid #edf2f1;
+    color: #526868;
+}
+
+/* Forms generated by existing JavaScript */
+
+.med-patient-results input,
+.med-patient-results select,
+.med-patient-results textarea {
+    max-width: 100%;
+    padding: 11px;
+    margin: 6px 0;
+    border: 1px solid #d6e5e2;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.med-patient-results input:focus,
+.med-patient-results select:focus,
+.med-patient-results textarea:focus {
+    border-color: #239c91;
+    box-shadow: 0 0 0 3px rgba(35,156,145,0.1);
+}
+
+.med-patient-results button {
+    padding: 10px 16px;
+    margin: 5px;
+    border: none;
+    border-radius: 9px;
+    background: #239c91;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.med-patient-results button:hover {
+    background: #187e77;
+}
+
+/* FOOTER */
+
+.med-dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 5px;
+    color: #829898;
+    font-size: 10px;
+}
+
+.med-dashboard-footer span:first-child {
+    color: #239c91;
+    font-weight: 800;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .med-main-content {
+        padding: 28px 25px;
+    }
+
+    .med-overview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard-shell {
+        display: block;
+    }
+
+    .med-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .med-brand {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-profile {
+        margin-bottom: 15px;
+    }
+
+    .med-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .med-navigation a {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .med-navigation a span {
+        font-size: 16px;
+    }
+
+    .med-logout-button {
+        margin-top: 15px;
+    }
+
+    .med-main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 22px 15px;
+    }
+
+    .med-topbar h1 {
+        font-size: 21px;
+    }
+
+    .med-topbar-right {
+        font-size: 0;
+    }
+
+    .med-welcome-banner {
+        min-height: 175px;
+        padding: 25px 20px;
+    }
+
+    .welcome-content h2 {
+        font-size: 21px;
+    }
+
+    .welcome-content p {
+        font-size: 11px;
+    }
+
+    .welcome-medical-icon {
+        margin-right: 0;
+        font-size: 60px;
+    }
+
+    .med-content-card {
+        padding: 19px;
+    }
+
+    .med-crud-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .med-dashboard-footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .med-dashboard-page *,
+    .med-dashboard-page *::before,
+    .med-dashboard-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -6,128 +6,204 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doctor Dashboard | HealthCare+</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
-<body class="dashboard-page">
+<body class="med-dashboard-page">
 
-    <div class="dashboard-layout">
+    <div class="dashboard-shell">
 
-        <aside class="dashboard-sidebar">
-            <div class="dashboard-brand">
-                <span class="brand-icon">✚</span>
-                <span>HealthCare+</span>
+        <!-- Sidebar -->
+        <aside class="med-sidebar">
+
+            <div class="med-brand">
+                <div class="med-brand-icon">✚</div>
+                <div>
+                    <h2>HealthCare<span>+</span></h2>
+                    <small>Doctor Portal</small>
+                </div>
             </div>
 
-            <p class="sidebar-label">DOCTOR MENU</p>
-
-            <a href="#overview" class="sidebar-link active">
-                <span>▦</span> Dashboard
-            </a>
-
-            <a href="#doctor-profile" class="sidebar-link">
-                <span>♙</span> My Profile
-            </a>
-
-            <a href="#patient-management" class="sidebar-link">
-                <span>♡</span> Patient Management
-            </a>
-
-            <div class="sidebar-bottom">
-                <button class="sidebar-logout" onclick="logout()">
-                    ⇥ Logout
-                </button>
+            <div class="sidebar-profile">
+                <div class="profile-avatar doctor-avatar">D</div>
+                <div>
+                    <strong>Doctor</strong>
+                    <small>Medical Professional</small>
+                </div>
             </div>
+
+            <nav class="med-navigation">
+                <a href="#doctorOverview" class="active">
+                    <span>⌂</span> Dashboard
+                </a>
+                <a href="#doctorProfile">
+                    <span>♙</span> My Profile
+                </a>
+                <a href="#patientManagement">
+                    <span>♡</span> Patient Management
+                </a>
+            </nav>
+
+            <button class="med-logout-button" onclick="logout()">
+                <span>↪</span> Logout
+            </button>
+
         </aside>
 
-        <main class="dashboard-main" id="overview">
+        <!-- Main content -->
+        <main class="med-main-content">
 
-            <header class="dashboard-topbar">
+            <header class="med-topbar">
                 <div>
-                    <p class="topbar-subtitle">DOCTOR PORTAL</p>
+                    <p class="med-eyebrow">DOCTOR PORTAL</p>
                     <h1>Doctor Dashboard</h1>
                 </div>
-                <div class="topbar-avatar">D</div>
+
+                <div class="med-topbar-right">
+                    <span class="online-indicator"></span>
+                    <span>Secure Account</span>
+                    <div class="small-avatar doctor-avatar">D</div>
+                </div>
             </header>
 
-            <section class="welcome-banner doctor-banner">
-                <div>
-                    <p class="welcome-small">HEALTHCARE PROFESSIONAL PORTAL</p>
-                    <h2>Welcome, Doctor! 👋</h2>
-                    <p>Manage your patients and their information efficiently.</p>
+            <!-- Welcome banner -->
+            <section class="med-welcome-banner" id="doctorOverview">
+                <div class="welcome-content">
+                    <span class="welcome-label">HEALTHCARE PROFESSIONAL</span>
+                    <h2>Welcome, Doctor!</h2>
+                    <p>
+                        Manage patient information and access
+                        your professional healthcare profile.
+                    </p>
                 </div>
-                <div class="welcome-symbol">⚕</div>
+
+                <div class="welcome-medical-icon">⚕</div>
+                <div class="welcome-circle"></div>
             </section>
 
-            <section class="dashboard-section" id="doctor-profile">
-                <div class="section-heading">
+            <!-- Overview cards -->
+            <section class="med-overview-grid">
+
+                <article class="med-overview-card">
+                    <div class="overview-icon teal-icon">♙</div>
                     <div>
-                        <p class="section-eyebrow">PROFESSIONAL INFORMATION</p>
-                        <h2>My Profile</h2>
+                        <p>Account Type</p>
+                        <h3>Doctor</h3>
                     </div>
-                    <span class="section-icon">♙</span>
-                </div>
+                </article>
 
-                <div class="content-card" id="doctorDetails">
-                    Loading doctor details...
-                </div>
+                <article class="med-overview-card">
+                    <div class="overview-icon pink-icon">♡</div>
+                    <div>
+                        <p>Patient Services</p>
+                        <h3>Management</h3>
+                    </div>
+                </article>
+
+                <article class="med-overview-card">
+                    <div class="overview-icon blue-icon">✚</div>
+                    <div>
+                        <p>Portal Status</p>
+                        <h3>Active</h3>
+                    </div>
+                </article>
+
             </section>
 
-            <section class="dashboard-section" id="patient-management">
+            <!-- Doctor profile -->
+            <section class="med-content-card" id="doctorProfile">
 
-                <div class="section-heading">
+                <div class="med-section-heading">
                     <div>
-                        <p class="section-eyebrow">PATIENT RECORDS</p>
+                        <span class="section-kicker">PROFESSIONAL INFORMATION</span>
+                        <h2>Doctor Profile</h2>
+                        <p>Your registered professional details</p>
+                    </div>
+
+                    <div class="section-heading-icon">⚕</div>
+                </div>
+
+                <div id="doctorDetails" class="doctor-details-area">
+                    <div class="med-loading">
+                        <span class="loading-spinner"></span>
+                        Loading doctor details...
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Patient management -->
+            <section class="med-content-card" id="patientManagement">
+
+                <div class="med-section-heading">
+                    <div>
+                        <span class="section-kicker">PATIENT SERVICES</span>
                         <h2>Patient Management</h2>
+                        <p>Manage patient records using the options below</p>
                     </div>
-                    <span class="section-icon">♡</span>
+
+                    <div class="section-heading-icon">♡</div>
                 </div>
 
-                <div class="management-grid">
+                <!-- Existing CRUD functions -->
+                <div class="med-crud-grid">
 
-                    <button class="management-card" onclick="showAddForm()">
-                        <span class="management-icon add-icon">＋</span>
-                        <strong>Add Patient</strong>
-                        <small>Register a new patient</small>
+                    <button class="med-crud-button add-patient"
+                            onclick="showAddForm()">
+                        <span class="crud-icon">＋</span>
+                        <span>
+                            <strong>Add Patient</strong>
+                            <small>Register a new patient</small>
+                        </span>
                     </button>
 
-                    <button class="management-card" onclick="viewPatients()">
-                        <span class="management-icon view-icon">▤</span>
-                        <strong>View Patients</strong>
-                        <small>View registered patients</small>
+                    <button class="med-crud-button view-patient"
+                            onclick="viewPatients()">
+                        <span class="crud-icon">▤</span>
+                        <span>
+                            <strong>View Patients</strong>
+                            <small>See registered patients</small>
+                        </span>
                     </button>
 
-                    <button class="management-card" onclick="showUpdateForm()">
-                        <span class="management-icon update-icon">✎</span>
-                        <strong>Update Patient</strong>
-                        <small>Edit patient information</small>
+                    <button class="med-crud-button update-patient"
+                            onclick="showUpdateForm()">
+                        <span class="crud-icon">✎</span>
+                        <span>
+                            <strong>Update Patient</strong>
+                            <small>Edit patient information</small>
+                        </span>
                     </button>
 
-                    <button class="management-card" onclick="showDeleteForm()">
-                        <span class="management-icon delete-icon">⌫</span>
-                        <strong>Delete Patient</strong>
-                        <small>Remove a patient record</small>
+                    <button class="med-crud-button delete-patient"
+                            onclick="showDeleteForm()">
+                        <span class="crud-icon">⌫</span>
+                        <span>
+                            <strong>Delete Patient</strong>
+                            <small>Remove a patient record</small>
+                        </span>
                     </button>
 
                 </div>
 
-                <div class="dashboard-section">
-                    <h2 class="subsection-title">Patient Records</h2>
-                    <div class="content-card" id="patientList">
-                        Select "View Patients" to load patient records.
+                <!-- Existing JavaScript output containers -->
+                <div class="med-patient-results">
+                    <h3>Patient Records</h3>
+
+                    <div id="patientList">
+                        Select "View Patients" to display patient records.
                     </div>
                 </div>
 
-                <div class="dashboard-section">
-                    <h2 class="subsection-title">Patient Actions</h2>
-                    <div class="content-card" id="patientSection">
-                        Select an action above to continue.
-                    </div>
+                <div class="med-patient-results">
+                    <div id="patientSection"></div>
                 </div>
 
             </section>
 
-            <footer class="dashboard-footer">
-                HealthCare+ · Your health matters to us.
+            <footer class="med-dashboard-footer">
+                <span>✚ HealthCare+</span>
+                <span>Caring for a healthier tomorrow</span>
             </footer>
 
         </main>
