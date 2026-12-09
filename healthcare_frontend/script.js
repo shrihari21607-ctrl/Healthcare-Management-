@@ -141,6 +141,7 @@ async function loadDoctor() {
     `;
 
     loadPatients();
+    loadAttendance();
 }
 
 
@@ -470,5 +471,323 @@ if (window.location.pathname.endsWith("doctor.html")) {
     } else {
         loadDoctor();
     }
+
+}
+
+// ==========================================
+// DOCTOR ATTENDANCE JAVASCRIPT
+// ==========================================
+
+
+// Format date/time for display
+
+function formatAttendanceTime(value) {
+
+    if (!value) return "Not recorded";
+
+    return new Date(value).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+
+// Load attendance data
+
+async function loadAttendance() {
+
+    const dateElement = document.getElementById("attendanceDate");
+
+    if (!dateElement) return;
+
+    const today = new Date();
+
+    dateElement.textContent = today.toLocaleDateString(
+        "en-IN",
+        {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        }
+    );
+
+    try {
+
+        const records = await apiRequest("/attendance/me");
+
+        const todayString = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+
+        const todayRecord = records.find(
+            record => record.attendance_date === todayString
+        );
+
+        const checkInElement = document.getElementById("checkInTime");
+        const checkOutElement = document.getElementById("checkOutTime");
+
+        const checkInButton = document.getElementById("checkInButton");
+        const checkOutButton = document.getElementById("checkOutButton");
+
+        if (todayRecord) {
+
+            checkInElement.textContent =
+                formatAttendanceTime(todayRecord.check_in);
+
+            checkOutElement.textContent =
+                todayRecord.check_out
+                    ? formatAttendanceTime(todayRecord.check_out)
+                    : "Not checked out";
+
+            checkInButton.disabled = true;
+
+            checkOutButton.disabled =
+                Boolean(todayRecord.check_out);
+
+        } else {
+
+            checkInElement.textContent = "Not checked in";
+            checkOutElement.textContent = "Not checked out";
+
+            checkInButton.disabled = false;
+            checkOutButton.disabled = true;
+
+        }
+
+        // Load monthly summary
+
+        const summary = await apiRequest(
+            `/attendance/summary?year=${today.getFullYear()}&month=${today.getMonth() + 1}`
+        );
+
+        document.getElementById("presentDays").textContent =
+            summary.present_days;
+
+        document.getElementById("absentDays").textContent =
+            summary.absent_days;
+
+        document.getElementById("attendancePercentage").textContent =
+            summary.attendance_percentage + "%";
+
+        // Display attendance history
+
+        const history = document.getElementById("attendanceHistory");
+
+        if (records.length === 0) {
+
+            history.innerHTML = `
+                <tr>
+                    <td colspan="4">No attendance records found.</td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        history.innerHTML = records.map(record => {
+
+            const statusClass =
+                record.status === "Present"
+                    ? "attendance-present"
+                    : "attendance-absent";
+
+            return `
+                <tr>
+                    <td>${escapeHTML(record.attendance_date)}</td>
+
+                    <td>${formatAttendanceTime(record.check_in)}</td>
+
+                    <td>${formatAttendanceTime(record.check_out)}</td>
+
+                    <td>
+                        <span class="${statusClass}">
+                            ${escapeHTML(record.status)}
+                        </span>
+                    </td>
+                </tr>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        document.getElementById("attendanceMessage").textContent =
+            error.message;
+
+    }
+
+}
+
+
+// DOCTOR CHECK IN
+
+async function checkIn() {
+
+    const message = document.getElementById("attendanceMessage");
+
+    try {
+
+        const result = await apiRequest(
+            "/attendance/check-in",
+            "POST"
+        );
+
+        message.textContent = result.message;
+
+        await loadAttendance();
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    }
+
+}
+
+
+// DOCTOR CHECK OUT
+
+async function checkOut() {
+
+    const message = document.getElementById("attendanceMessage");
+
+    try {
+
+        const result = await apiRequest(
+            "/attendance/check-out",
+            "POST"
+        );
+
+        message.textContent = result.message;
+
+        await loadAttendance();
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    }
+
+}
+
+// ==========================================
+// DOCTOR MEDICAL RECORDS
+// ==========================================
+
+// VIEW MEDICAL RECORDS OF A SELECTED PATIENT
+
+async function viewMedicalRecords() {
+
+    const patientId = document.getElementById("medicalPatientId").value;
+    const recordsList = document.getElementById("medicalRecordsList");
+
+    if (!patientId) {
+        recordsList.textContent = "Please enter a Patient ID.";
+        return;
+    }
+
+    try {
+
+        const records = await apiRequest(
+            `/medical-records/${patientId}`
+        );
+
+        if (records.length === 0) {
+            recordsList.textContent = "No medical records found for this patient.";
+            return;
+        }
+
+        recordsList.innerHTML = records.map(record => `
+            <div class="medical-record-item">
+
+                <h3>Medical Record #${record.record_id}</h3>
+
+                <p><strong>Patient:</strong> ${escapeHTML(record.patient_name || "")}</p>
+
+                <p><strong>Visit Date:</strong> ${escapeHTML(record.visit_date)}</p>
+
+                <p><strong>Symptoms:</strong> ${escapeHTML(record.symptoms || "")}</p>
+
+                <p><strong>Diagnosis:</strong> ${escapeHTML(record.diagnosis || "")}</p>
+
+                <p><strong>Medication:</strong> ${escapeHTML(record.medication || "")}</p>
+
+                <p><strong>Treatment:</strong> ${escapeHTML(record.treatment || "")}</p>
+
+                <p><strong>Doctor Notes:</strong> ${escapeHTML(record.doctor_notes || "")}</p>
+
+            </div>
+            <hr>
+        `).join("");
+
+    } catch (error) {
+
+        recordsList.textContent = error.message;
+
+    }
+}
+
+
+// ADD A NEW MEDICAL RECORD
+
+const medicalRecordForm = document.getElementById("medicalRecordForm");
+
+if (medicalRecordForm) {
+
+    medicalRecordForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const record = {
+
+            patient_id: Number(document.getElementById("recordPatientId").value),
+
+            visit_date: document.getElementById("visitDate").value,
+
+            symptoms: document.getElementById("symptoms").value,
+
+            diagnosis: document.getElementById("diagnosis").value,
+
+            medication: document.getElementById("medication").value,
+
+            treatment: document.getElementById("treatment").value,
+
+            doctor_notes: document.getElementById("doctorNotes").value
+
+        };
+
+        const message = document.getElementById("medicalRecordMessage");
+
+        try {
+
+            const result = await apiRequest(
+                "/medical-records",
+                "POST",
+                record
+            );
+
+            message.textContent = result.message || "Medical record saved successfully!";
+
+            medicalRecordForm.reset();
+
+            // Refresh records if a patient ID is selected
+            const selectedPatientId =
+                document.getElementById("medicalPatientId");
+
+            if (selectedPatientId) {
+                selectedPatientId.value = record.patient_id;
+                await viewMedicalRecords();
+            }
+
+        } catch (error) {
+
+            message.textContent = error.message;
+
+        }
+
+    });
 
 }

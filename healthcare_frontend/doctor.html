@@ -42,6 +42,12 @@
                 <a href="#patientManagement">
                     <span>♡</span> Patient Management
                 </a>
+                <a href="#medicalRecords">
+                    <span>✚</span> Medical Records
+                </a>
+                <a href="#doctorAttendance">
+                    <span>▣</span> Doctor Attendance
+                </a>
             </nav>
 
             <button class="med-logout-button" onclick="logout()">
@@ -201,6 +207,209 @@
 
             </section>
 
+<!-- DOCTOR ATTENDANCE SECTION -->
+
+<section class="med-content-card" id="doctorAttendance">
+
+    <div class="med-section-heading">
+        <div>
+            <span class="section-kicker">DAILY WORK RECORD</span>
+            <h2>Doctor Attendance</h2>
+            <p>Record and monitor your daily attendance</p>
+        </div>
+
+        <div class="section-heading-icon">▣</div>
+    </div>
+
+    <!-- Attendance summary -->
+
+    <div class="attendance-summary-grid">
+
+        <div class="attendance-summary-card">
+            <span>Present Days</span>
+            <h3 id="presentDays">0</h3>
+        </div>
+
+        <div class="attendance-summary-card">
+            <span>Absent Days</span>
+            <h3 id="absentDays">0</h3>
+        </div>
+
+        <div class="attendance-summary-card">
+            <span>Attendance Percentage</span>
+            <h3 id="attendancePercentage">0%</h3>
+        </div>
+
+    </div>
+
+    <!-- Today's attendance -->
+
+    <div class="attendance-today-card">
+
+        <h3>Today's Attendance</h3>
+
+        <p id="attendanceDate"></p>
+
+        <div class="attendance-time-grid">
+
+            <div>
+                <span>Check-in Time</span>
+                <strong id="checkInTime">Not checked in</strong>
+            </div>
+
+            <div>
+                <span>Check-out Time</span>
+                <strong id="checkOutTime">Not checked out</strong>
+            </div>
+
+        </div>
+
+        <div class="attendance-buttons">
+
+            <button
+                type="button"
+                id="checkInButton"
+                onclick="checkIn()">
+                Check In
+            </button>
+
+            <button
+                type="button"
+                id="checkOutButton"
+                onclick="checkOut()"
+                disabled>
+                Check Out
+            </button>
+
+        </div>
+
+        <p id="attendanceMessage" role="status"></p>
+
+    </div>
+
+    <!-- Attendance history -->
+
+    <div class="attendance-history">
+
+        <h3>Attendance History</h3>
+
+        <div class="attendance-table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceHistory">
+                    <tr>
+                        <td colspan="4">Loading attendance records...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+<!-- PATIENT MEDICAL RECORDS -->
+<section class="med-content-card" id="medicalRecords">
+
+    <div class="med-section-heading">
+        <div>
+            <span class="section-kicker">PATIENT HEALTH INFORMATION</span>
+            <h2>Patient Medical Records</h2>
+            <p>View and manage patient medical history</p>
+        </div>
+
+        <div class="section-heading-icon">✚</div>
+    </div>
+
+    <!-- Select Patient -->
+    <div class="med-form-group">
+        <label for="medicalPatientId">Select Patient ID</label>
+        <input
+            type="number"
+            id="medicalPatientId"
+            placeholder="Enter Patient ID"
+            min="1"
+            required
+        >
+    </div>
+
+    <button
+        class="med-login-button"
+        type="button"
+        onclick="viewMedicalRecords()">
+        View Medical Records
+    </button>
+
+    <!-- Medical Records Display -->
+    <div id="medicalRecordsList" class="med-patient-results">
+        Select a patient to view medical records.
+    </div>
+
+    <hr>
+
+    <h3>Add New Medical Record</h3>
+
+    <form id="medicalRecordForm">
+
+        <input
+            type="number"
+            id="recordPatientId"
+            placeholder="Patient ID"
+            min="1"
+            required
+        >
+
+        <input
+            type="date"
+            id="visitDate"
+            required
+        >
+
+        <textarea
+            id="symptoms"
+            placeholder="Enter Symptoms"
+            required
+        ></textarea>
+
+        <textarea
+            id="diagnosis"
+            placeholder="Enter Diagnosis"
+            required
+        ></textarea>
+
+        <textarea
+            id="medication"
+            placeholder="Enter Medication"
+        ></textarea>
+
+        <textarea
+            id="treatment"
+            placeholder="Enter Treatment"
+        ></textarea>
+
+        <textarea
+            id="doctorNotes"
+            placeholder="Doctor Notes"
+        ></textarea>
+
+        <button type="submit" class="med-login-button">
+            Save Medical Record
+        </button>
+
+    </form>
+
+    <p id="medicalRecordMessage"></p>
+
+</section>
             <footer class="med-dashboard-footer">
                 <span>✚ HealthCare+</span>
                 <span>Caring for a healthier tomorrow</span>

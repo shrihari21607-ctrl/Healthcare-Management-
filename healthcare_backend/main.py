@@ -3,10 +3,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, EmailStr
 from typing import Optional
-from datetime import date
+from datetime import date, datetime
 
 from database import Base, engine, get_db
-from models import Patient, Doctor
+from models import Patient, Doctor, DoctorAttendance, MedicalRecord
 from auth import (
     hash_password,
     verify_password,
@@ -51,6 +51,15 @@ class PatientUpdate(BaseModel):
     phone: Optional[str] = None
     address: Optional[str] = None
 
+class MedicalRecordCreate(BaseModel):
+
+    patient_id: int
+    visit_date: date
+    symptoms: Optional[str] = None
+    diagnosis: str
+    medication: Optional[str] = None
+    treatment: Optional[str] = None
+    doctor_notes: Optional[str] = None
 
 def patient_output(patient):
     return {
@@ -307,4 +316,291 @@ def delete_patient(
     db.commit()
 
     return {"message": "Patient deleted successfully"}
-    
+
+# ==========================================
+# DOCTOR ATTENDANCE APIs
+# ==========================================
+
+
+def attendance_output(record):
+    return {
+        "attendance_id": record.attendance_id,
+        "doctor_id": record.doctor_id,
+        "attendance_date": record.attendance_date.isoformat(),
+        "check_in": (
+            record.check_in.isoformat()
+            if record.check_in else None
+        ),
+        "check_out": (
+            record.check_out.isoformat()
+            if record.check_out else None
+        ),
+        "status": record.status
+    }
+
+
+# DOCTOR CHECK IN
+
+@app.post("/attendance/check-in")
+def doctor_check_in(
+    user=Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    if user["role"] != "doctor":
+        raise HTTPException(403, "Doctor access only")
+
+    today = date.today()
+
+    existing = db.query(DoctorAttendance).filter(
+        DoctorAttendance.doctor_id == user["id"],
+        DoctorAttendance.attendance_date == today
+    ).first()
+
+    if existing:
+        raise HTTPException(
+            400,
+            "You have already checked in today"
+        )
+
+    now = datetime.now()
+
+    record = DoctorAttendance(
+        doctor_id=user["id"],
+        attendance_date=today,
+        check_in=now,
+        status="Present"
+    )
+
+    db.add(record)
+    db.commit()
+    db.refresh(record)
+
+    return {
+        "message": "Check-in recorded successfully",
+        "attendance": attendance_output(record)
+    }
+
+
+# DOCTOR CHECK OUT
+
+@app.post("/attendance/check-out")
+def doctor_check_out(
+    user=Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    if user["role"] != "doctor":
+        raise HTTPException(403, "Doctor access only")
+
+    today = date.today()
+
+    record = db.query(DoctorAttendance).filter(
+        DoctorAttendance.doctor_id == user["id"],
+        DoctorAttendance.attendance_date == today
+    ).first()
+
+    if not record:
+        raise HTTPException(
+            400,
+            "Please check in before checking out"
+        )
+
+    if record.check_out:
+        raise HTTPException(
+            400,
+            "You have already checked out today"
+        )
+
+    record.check_out = datetime.now()
+
+    db.commit()
+    db.refresh(record)
+
+    return {
+        "message": "Check-out recorded successfully",
+        "attendance": attendance_output(record)
+    }
+
+
+# DOCTOR VIEW OWN ATTENDANCE HISTORY
+
+@app.get("/attendance/me")
+def get_my_attendance(
+    user=Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    if user["role"] != "doctor":
+        raise HTTPException(403, "Doctor access only")
+
+    records = db.query(DoctorAttendance).filter(
+        DoctorAttendance.doctor_id == user["id"]
+    ).order_by(
+        DoctorAttendance.attendance_date.desc()
+    ).all()
+
+    return [attendance_output(record) for record in records]
+
+
+# DOCTOR VIEW MONTHLY ATTENDANCE SUMMARY
+
+
+@app.get("/attendance/summary")
+def attendance_summary(
+    year: int,
+    month: int,
+    user=Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    if user["role"] != "doctor":
+        raise HTTPException(403, "Doctor access only")
+
+    if month < 1 or month > 12:
+        raise HTTPException(400, "Month must be between 1 and 12")
+
+    if year < 2000 or year > 2100:
+        raise HTTPException(400, "Invalid year")
+
+    records = db.query(DoctorAttendance).filter(
+        DoctorAttendance.doctor_id == user["id"],
+        DoctorAttendance.attendance_date >= date(year, month, 1),
+        DoctorAttendance.attendance_date < (
+            date(year + 1, 1, 1)
+            if month == 12
+            else date(year, month + 1, 1)
+        )
+    ).all()
+
+    present_days = sum(
+        1 for record in records
+        if record.status == "Present"
+    )
+
+    import calendar
+
+    days_in_month = calendar.monthrange(year, month)[1]
+
+    today = date.today()
+
+    if (year, month) < (today.year, today.month):
+        total_days = days_in_month
+
+    elif (year, month) == (today.year, today.month):
+        total_days = today.day
+
+    else:
+        total_days = 0
+
+    absent_days = max(0, total_days - present_days)
+
+    percentage = (
+        round((present_days / total_days) * 100, 2)
+        if total_days > 0
+        else 0
+    )
+
+    return {
+        "year": year,
+        "month": month,
+        "present_days": present_days,
+        "absent_days": absent_days,
+        "attendance_percentage": percentage
+    }
+# ADD MEDICAL RECORD
+
+@app.post("/medical-records")
+def add_medical_record(
+    data: MedicalRecordCreate,
+    user=Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    if user["role"] != "doctor":
+        raise HTTPException(403, "Doctor access only")
+
+    patient = db.query(Patient).filter(
+        Patient.patient_id == data.patient_id
+    ).first()
+
+    if not patient:
+        raise HTTPException(404, "Patient not found")
+
+    record = MedicalRecord(
+        patient_id=data.patient_id,
+        doctor_id=user["id"],
+        visit_date=data.visit_date,
+        symptoms=data.symptoms,
+        diagnosis=data.diagnosis,
+        medication=data.medication,
+        treatment=data.treatment,
+        doctor_notes=data.doctor_notes
+    )
+
+    db.add(record)
+    db.commit()
+    db.refresh(record)
+
+    return {
+        "message": "Medical record added successfully",
+        "record_id": record.record_id,
+        "patient_id": record.patient_id
+    }
+
+
+# VIEW ALL MEDICAL RECORDS
+
+@app.get("/medical-records")
+def get_medical_records(
+    user=Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    if user["role"] != "doctor":
+        raise HTTPException(403, "Doctor access only")
+
+    records = db.query(
+        MedicalRecord, Patient.full_name
+    ).join(
+        Patient,
+        MedicalRecord.patient_id == Patient.patient_id
+    ).order_by(
+        MedicalRecord.visit_date.desc()
+    ).all()
+
+    return [
+        {
+            "record_id": record.record_id,
+            "patient_id": record.patient_id,
+            "patient_name": patient_name,
+            "visit_date": record.visit_date,
+            "symptoms": record.symptoms,
+            "diagnosis": record.diagnosis,
+            "medication": record.medication,
+            "treatment": record.treatment,
+            "doctor_notes": record.doctor_notes
+        }
+        for record, patient_name in records
+    ]
+
+
+# VIEW MEDICAL RECORDS OF ONE PATIENT
+
+@app.get("/medical-records/{patient_id}")
+def get_patient_medical_records(
+    patient_id: int,
+    user=Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    if user["role"] != "doctor":
+        raise HTTPException(403, "Doctor access only")
+
+    records = db.query(MedicalRecord).filter(
+        MedicalRecord.patient_id == patient_id
+    ).order_by(
+        MedicalRecord.visit_date.desc()
+    ).all()
+
+    return records

@@ -2201,3 +2201,180 @@ button:hover {
         transition: none !important;
     }
 }
+
+/* ==========================================
+   DOCTOR ATTENDANCE DESIGN
+========================================== */
+
+.attendance-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.attendance-summary-card {
+    padding: 22px;
+    border: 1px solid #e7f0ee;
+    border-radius: 15px;
+    background: #f7fcfb;
+}
+
+.attendance-summary-card span {
+    color: #829696;
+    font-size: 12px;
+}
+
+.attendance-summary-card h3 {
+    margin: 12px 0 0;
+    color: #239c91;
+    font-size: 27px;
+}
+
+.attendance-today-card {
+    padding: 23px;
+    margin-top: 20px;
+    border: 1px solid #e5f0ed;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f0faf8, #ffffff);
+}
+
+.attendance-today-card h3,
+.attendance-history h3 {
+    margin-top: 0;
+    color: #315353;
+    font-size: 17px;
+}
+
+#attendanceDate {
+    color: #839696;
+    font-size: 13px;
+}
+
+.attendance-time-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.attendance-time-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 17px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #e9f0ee;
+}
+
+.attendance-time-grid span {
+    color: #829696;
+    font-size: 12px;
+}
+
+.attendance-time-grid strong {
+    color: #315353;
+    font-size: 16px;
+}
+
+.attendance-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.attendance-buttons button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #239c91;
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.attendance-buttons button:hover:not(:disabled) {
+    background: #187e77;
+}
+
+.attendance-buttons button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#attendanceMessage {
+    min-height: 18px;
+    margin-top: 15px;
+    color: #239c91;
+    font-size: 13px;
+}
+
+.attendance-history {
+    margin-top: 28px;
+}
+
+.attendance-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.attendance-history table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+}
+
+.attendance-history th {
+    padding: 13px;
+    color: #287e78;
+    background: #eaf7f4;
+    text-align: left;
+    font-size: 12px;
+}
+
+.attendance-history td {
+    padding: 13px;
+    border-bottom: 1px solid #edf2f1;
+    color: #526868;
+    font-size: 12px;
+}
+
+.attendance-present,
+.attendance-absent {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.attendance-present {
+    color: #168451;
+    background: #e4f8ed;
+}
+
+.attendance-absent {
+    color: #d34d68;
+    background: #fff0f2;
+}
+
+@media (max-width: 700px) {
+
+    .attendance-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-time-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-buttons {
+        flex-direction: column;
+    }
+
+    .attendance-buttons button {
+        width: 100%;
+    }
+}
